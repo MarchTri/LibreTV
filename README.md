@@ -1,43 +1,86 @@
 <div align="center">
 
+<img src="docs/design/libretv-ui-v5.png" alt="LibreTV v5 界面" width="760">
+
+# LibreTV
+
+**免费在线视频聚合搜索与私人影院平台**
+
+多个采集站并行检索、同片合并、测速选源。跨源弹幕、多语言字幕、智能跳过、短剧与 IPTV 直播，全部收拢在一套前后端分离的自托管系统里。
+
+[![CI](https://github.com/Weixi138/LibreTV/actions/workflows/ci.yml/badge.svg)](https://github.com/Weixi138/LibreTV/actions/workflows/ci.yml)
+![Node.js 20](https://img.shields.io/badge/Node.js-20-339933?logo=node.js&logoColor=white)
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![License](https://img.shields.io/badge/License-AGPL--3.0-blue)
+
+[项目定位](#项目定位) | [界面预览](#界面预览) | [核心能力](#核心能力) | [快速开始](#快速开始) | [文档索引](#文档索引)
+
+</div>
+
 ---
 
 ## 项目定位
 
-<table>
-<tr>
-<td width="33%" valign="top">
+- **服务端统一治理**：采集站、直播源、AI 中转站、弹幕源全部由后台维护。健康巡检、连续失败熔断、半开自愈；成员打开即用，不需要自己找接口。
+- **把色彩还给影像**：默认浅色珍珠白画廊，全端悬浮液态玻璃导航。评分是唯一琥珀金点睛色，界面克制、大留白。详见 [DESIGN.md](./DESIGN.md)。
+- **安全是默认项**：服务端代发请求一律经 SSRF 校验；敏感凭据加密落盘，接口只返回掩码。前端不持有可重放的站点凭证。
+- **可自托管、可多账号**：单密码开箱即用，也可切换多账号与邀请码或审批注册；个人数据按账号隔离，支持服务端同步与 WebDAV 外部备份。
 
 ---
 
 ## 界面预览
 
-<table align="center">
-<tr>
-<td align="center" width="50%"><b>发现首页与聚合搜索</b><br><img src="docs/function/12-v4-home-announcement-search-categories.png" alt="发现首页与搜索" width="100%"></td>
-<td align="center" width="50%"><b>播放器与弹幕工作台</b><br><img src="docs/function/13-v4-custom-player-danmaku-studio.png" alt="播放器与弹幕设置" width="100%"></td>
-</tr>
-<tr>
-<td align="center"><b>动漫与追更日历</b><br><img src="docs/function/17-v4.1-anime-bangumi-and-weekly-hub.png" alt="动漫与周更" width="100%"></td>
-<td align="center"><b>后台源治理与 AI 中转</b><br><img src="docs/function/14-v4-admin-ai-source-governance.png" alt="管理后台" width="100%"></td>
-</tr>
-</table>
+### 发现首页与聚合搜索
+
+<div align="center">
+<img src="docs/function/12-v4-home-announcement-search-categories.png" alt="发现首页与聚合搜索" width="760">
+</div>
+
+### 播放器与弹幕工作台
+
+<div align="center">
+<img src="docs/function/13-v4-custom-player-danmaku-studio.png" alt="播放器与弹幕设置" width="760">
+</div>
+
+### 动漫与追更日历
+
+<div align="center">
+<img src="docs/function/17-v4.1-anime-bangumi-and-weekly-hub.png" alt="动漫与周更日历" width="760">
+</div>
+
+### 后台源治理与 AI 中转
+
+<div align="center">
+<img src="docs/function/14-v4-admin-ai-source-governance.png" alt="管理后台" width="760">
+</div>
 
 <details>
 <summary>更多界面截图</summary>
 
-<br>
+**短剧竖屏舞台**
 
-<table align="center">
-<tr>
-<td align="center" width="50%"><b>短剧竖屏舞台</b><br><img src="docs/function/02-short-drama.png" alt="短剧" width="100%"></td>
-<td align="center" width="50%"><b>多端响应式</b><br><img src="docs/function/06-multi-device-responsive.png" alt="多端适配" width="100%"></td>
-</tr>
-<tr>
-<td align="center"><b>片库与命令板</b><br><img src="docs/function/07-library-and-cmdk-ai.png" alt="片库" width="100%"></td>
-<td align="center"><b>超级岛与通知</b><br><img src="docs/function/09-hyperos4-super-island.png" alt="超级岛" width="100%"></td>
-</tr>
-</table>
+<div align="center">
+<img src="docs/function/02-short-drama.png" alt="短剧" width="760">
+</div>
+
+**多端响应式**
+
+<div align="center">
+<img src="docs/function/06-multi-device-responsive.png" alt="多端适配" width="760">
+</div>
+
+**片库与命令板**
+
+<div align="center">
+<img src="docs/function/07-library-and-cmdk-ai.png" alt="片库与命令板" width="760">
+</div>
+
+**超级岛与通知**
+
+<div align="center">
+<img src="docs/function/09-hyperos4-super-island.png" alt="超级岛" width="760">
+</div>
 
 完整设计稿索引见 [docs/function/README.md](./docs/function/README.md)。
 
@@ -88,37 +131,37 @@
 
 ## 页面与接口
 
-| 路由                       | 说明                                                          |
-| -------------------------- | ------------------------------------------------------------- |
-| `/`                      | 发现首页：Hero、继续观看、推荐榜单；`/?s=关键词` 为聚合搜索 |
-| `/discover`              | 多维分类发现                                                  |
-| `/weekly`                | 本周更新追更日历                                              |
-| `/anime`                 | 动漫专场                                                      |
-| `/shorts`                | 短剧专场                                                      |
-| `/library`               | 我的片库与观影统计                                            |
-| `/live`                  | IPTV 直播与多画面同屏                                         |
-| `/watch`                 | 播放页：选集、换源、弹幕、字幕、跳过、AI 伴看、一起看         |
-| `/share/[token]`         | 片单只读分享页                                                |
-| `/login` / `/register` | 登录与注册                                                    |
-| `/admin`                 | 管理后台                                                      |
-| `/about`                 | 关于、快捷键与免责声明                                        |
+| 路由 | 说明 |
+| --- | --- |
+| `/` | 发现首页：Hero、继续观看、推荐榜单；`/?s=关键词` 为聚合搜索 |
+| `/discover` | 多维分类发现 |
+| `/weekly` | 本周更新追更日历 |
+| `/anime` | 动漫专场 |
+| `/shorts` | 短剧专场 |
+| `/library` | 我的片库与观影统计 |
+| `/live` | IPTV 直播与多画面同屏 |
+| `/watch` | 播放页：选集、换源、弹幕、字幕、跳过、AI 伴看、一起看 |
+| `/share/[token]` | 片单只读分享页 |
+| `/login` / `/register` | 登录与注册 |
+| `/admin` | 管理后台 |
+| `/about` | 关于、快捷键与免责声明 |
 
 后端共注册 50 余条路由，均在 `apps/api/src/routes` 下，注册表为 `registry.generated.ts`。
 
-| 分组       | 路径                                                                                                            | 说明                                                                         |
-| ---------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 基础       | `/api/health`、`/api/status`                                                                                | 健康检查；站点状态、只读源视图、公告与注册策略                               |
-| 鉴权       | `/api/auth`、`/api/auth/register`、`/api/auth/sessions`                                                   | 登录登出、注册、设备会话管理                                                 |
-| 检索与详情 | `/api/search`、`/api/detail`、`/api/quality`、`/api/source/test`                                        | 聚合搜索（`?stream=1` 为 NDJSON）、详情、画质探测、源测活                  |
-| 推荐       | `/api/douban`、`/api/anime`、`/api/bangumi/calendar`、`/api/hot-list`、`/api/weekly`                  | 豆瓣、动漫、放送表、热榜、追更日历                                           |
-| 代理       | `/api/proxy`、`/api/proxy/:url`                                                                             | 图片与媒体代理，带 SSRF 校验与 Nginx 边缘缓存                                |
-| 弹幕       | `/api/danmaku`、`/api/danmaku/send`                                                                         | 跨源聚合与发送                                                               |
-| 直播       | `/api/live/playlist`、`/api/live/epg`、`/api/live/probe`、`/api/live/stream`、`/api/live/stream/:url` | M3U 解析、EPG、测活与长连接转发                                              |
-| AI         | `/api/ai/chat`、`/api/ai/models`、`/api/ai/test`                                                          | SSE 流式对话、模型列表、连通测试                                             |
-| 个人数据   | `/api/sync`、`/api/sync/webdav`                                                                             | 服务端同步与 WebDAV 备份                                                     |
-| 社交       | `/api/party`、`/api/party/:roomId/*`、`/api/share`、`/api/share/:token`                                 | 一起看房间与片单分享                                                         |
-| 其他       | `/api/feedback`、`/api/notify`、`/api/source-list`、`/api/publish`、`/api/ad-blacklist`               | 反馈、推送、订阅解析、源发布、广告域名黑名单                                 |
-| 后台       | `/api/admin/*`                                                                                                | 总览、源、AI、弹幕、站点、成员、注册、公告、系统与反馈；全部经管理员角色校验 |
+| 分组 | 路径 | 说明 |
+| --- | --- | --- |
+| 基础 | `/api/health`、`/api/status` | 健康检查；站点状态、只读源视图、公告与注册策略 |
+| 鉴权 | `/api/auth`、`/api/auth/register`、`/api/auth/sessions` | 登录登出、注册、设备会话管理 |
+| 检索与详情 | `/api/search`、`/api/detail`、`/api/quality`、`/api/source/test` | 聚合搜索（`?stream=1` 为 NDJSON）、详情、画质探测、源测活 |
+| 推荐 | `/api/douban`、`/api/anime`、`/api/bangumi/calendar`、`/api/hot-list`、`/api/weekly` | 豆瓣、动漫、放送表、热榜、追更日历 |
+| 代理 | `/api/proxy`、`/api/proxy/:url` | 图片与媒体代理，带 SSRF 校验与 Nginx 边缘缓存 |
+| 弹幕 | `/api/danmaku`、`/api/danmaku/send` | 跨源聚合与发送 |
+| 直播 | `/api/live/playlist`、`/api/live/epg`、`/api/live/probe`、`/api/live/stream`、`/api/live/stream/:url` | M3U 解析、EPG、测活与长连接转发 |
+| AI | `/api/ai/chat`、`/api/ai/models`、`/api/ai/test` | SSE 流式对话、模型列表、连通测试 |
+| 个人数据 | `/api/sync`、`/api/sync/webdav` | 服务端同步与 WebDAV 备份 |
+| 社交 | `/api/party`、`/api/party/:roomId/*`、`/api/share`、`/api/share/:token` | 一起看房间与片单分享 |
+| 其他 | `/api/feedback`、`/api/notify`、`/api/source-list`、`/api/publish`、`/api/ad-blacklist` | 反馈、推送、订阅解析、源发布、广告域名黑名单 |
+| 后台 | `/api/admin/*` | 总览、源、AI、弹幕、站点、成员、注册、公告、系统与反馈；全部经管理员角色校验 |
 
 ---
 
@@ -148,22 +191,22 @@ LibreTV/
 └─ docker-compose.yml      四容器编排
 ```
 
-| 层   | 选择                                                                                                                         |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 层 | 选择 |
+| --- | --- |
 | 前端 | Next.js 15 App Router、React 19、TypeScript strict、Tailwind CSS 语义 token、framer-motion、zustand + dexie + TanStack Query |
-| 播放 | ArtPlayer 5、hls.js、mpegts.js、mux.js                                                                                       |
-| 后端 | Node.js 20、Hono、@hono/node-server、undici（SSRF 校验、出网代理、连接池）                                                   |
-| 存储 | 个人数据 IndexedDB；服务端配置 AES-256-GCM 加密原子写入 `data/libretv-store.json`                                          |
-| 视觉 | [DESIGN.md](./DESIGN.md)：珍珠白画廊与哑光暗色双主题、全端悬浮玻璃导航、自定义字体                                            |
+| 播放 | ArtPlayer 5、hls.js、mpegts.js、mux.js |
+| 后端 | Node.js 20、Hono、@hono/node-server、undici（SSRF 校验、出网代理、连接池） |
+| 存储 | 个人数据 IndexedDB；服务端配置 AES-256-GCM 加密原子写入 `data/libretv-store.json` |
+| 视觉 | [DESIGN.md](./DESIGN.md)：珍珠白画廊与哑光暗色双主题、全端悬浮玻璃导航、自定义字体 |
 
 生产环境为四个容器，`Nginx` 是唯一对外入口：
 
-| 容器          | 职责                                                                                   | 端口                        |
-| ------------- | -------------------------------------------------------------------------------------- | --------------------------- |
-| `nginx`     | 同域反代：`/api/*` 到后端，其余到前端；SSE / NDJSON / 直播流零缓冲，图片代理边缘缓存 | 对外 `${HOST_PORT:-8080}` |
-| `web`       | Next.js 15 Standalone 纯前端                                                           | 容器内 3000                 |
-| `api`       | Hono 后端：聚合搜索、代理、鉴权、AI、弹幕、直播转发、加密持久化                        | 容器内 8081                 |
-| `danmu-api` | 全网弹幕聚合侧车，暴露 dandan-compat 接口供 `api` 内网直连                           | 仅容器内 9321，不映射宿主机 |
+| 容器 | 职责 | 端口 |
+| --- | --- | --- |
+| `nginx` | 同域反代：`/api/*` 到后端，其余到前端；SSE / NDJSON / 直播流零缓冲，图片代理边缘缓存 | 对外 `${HOST_PORT:-8080}` |
+| `web` | Next.js 15 Standalone 纯前端 | 容器内 3000 |
+| `api` | Hono 后端：聚合搜索、代理、鉴权、AI、弹幕、直播转发、加密持久化 | 容器内 8081 |
+| `danmu-api` | 全网弹幕聚合侧车，暴露 dandan-compat 接口供 `api` 内网直连 | 仅容器内 9321，不映射宿主机 |
 
 开发时前端通过 `next.config.ts` 的 rewrites 把 `/api/*` 转发到 `API_INTERNAL_URL`，生产环境由 Nginx 完成同样的事。服务端配置的唯一真相源是 `data/libretv-store.json`；尚未初始化后台配置时平滑回落到 `.env`。
 
@@ -208,14 +251,14 @@ npm run dev
 
 前端在 http://localhost:3000 ，后端在 http://localhost:8081 （健康检查 `/api/health`）。根目录 `.env` 供 Compose 读取，开发脚本不会自动加载它，请在 shell 中直接导出环境变量。
 
-| 命令                  | 说明                                                             |
-| --------------------- | ---------------------------------------------------------------- |
-| `npm run dev`       | 并行启动后端（8081）与前端（3000）                               |
-| `npm run typecheck` | 全工作区 TypeScript 类型检查                                     |
-| `npm run lint`      | ESLint 检查三个工作区与仓库守卫测试                              |
-| `npm test`          | 四个 Vitest 工程全量单测                                         |
-| `npm run build`     | 依次构建 shared、api、web                                        |
-| `npm start`         | 启动编译后的独立后端；前端另用 `npm run start -w @libretv/web` |
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 并行启动后端（8081）与前端（3000） |
+| `npm run typecheck` | 全工作区 TypeScript 类型检查 |
+| `npm run lint` | ESLint 检查三个工作区与仓库守卫测试 |
+| `npm test` | 四个 Vitest 工程全量单测 |
+| `npm run build` | 依次构建 shared、api、web |
+| `npm start` | 启动编译后的独立后端；前端另用 `npm run start -w @libretv/web` |
 
 ### Windows 一键部署
 
@@ -254,52 +297,52 @@ PASSWORD=your-password npm run start -w @libretv/web   # 前端 :3000
 
 **端口与构建**
 
-| 变量                                          | 默认                                            | 说明                                                                |
-| --------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------- |
-| `HOST_PORT`                                 | `8080`                                        | Nginx 对外端口                                                      |
-| `NPM_REGISTRY`                              | `https://registry.npmmirror.com`              | 构建阶段 npm 镜像源                                                 |
-| `API_PORT` / `API_HOST`                   | `8081` / `0.0.0.0`                          | 后端监听地址                                                        |
-| `LIBRETV_DATA_DIR`                          | `./data`（容器内 `/app/data`）              | 加密 store 目录，务必挂载持久化卷                                   |
-| `API_INTERNAL_URL`                          | `http://127.0.0.1:8081`                       | Next 服务端转发 `/api/*` 的目标，容器内自动为 `http://api:8081` |
-| `NEXT_PUBLIC_API_BASE`                      | 空                                              | 前后端分域部署时的外部 API 根地址，同域反代留空                     |
-| `CORS_ORIGINS`                              | `http://localhost:3000,http://127.0.0.1:3000` | 允许跨域的前端 Origin，逗号分隔                                     |
-| `LIBRETV_API_IMAGE` / `LIBRETV_WEB_IMAGE` | `ghcr.io/librespark/libretv-{api,web}:latest` | Compose 使用的镜像名，配合构建或改用预构建镜像                      |
-| `DANMU_API_IMAGE`                           | `logvar/danmu_api:latest`                     | 弹幕聚合侧车镜像                                                    |
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `HOST_PORT` | `8080` | Nginx 对外端口 |
+| `NPM_REGISTRY` | `https://registry.npmmirror.com` | 构建阶段 npm 镜像源 |
+| `API_PORT` / `API_HOST` | `8081` / `0.0.0.0` | 后端监听地址 |
+| `LIBRETV_DATA_DIR` | `./data`（容器内 `/app/data`） | 加密 store 目录，务必挂载持久化卷 |
+| `API_INTERNAL_URL` | `http://127.0.0.1:8081` | Next 服务端转发 `/api/*` 的目标，容器内自动为 `http://api:8081` |
+| `NEXT_PUBLIC_API_BASE` | 空 | 前后端分域部署时的外部 API 根地址，同域反代留空 |
+| `CORS_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | 允许跨域的前端 Origin，逗号分隔 |
+| `LIBRETV_API_IMAGE` / `LIBRETV_WEB_IMAGE` | `ghcr.io/librespark/libretv-{api,web}:latest` | Compose 使用的镜像名，配合构建或改用预构建镜像 |
+| `DANMU_API_IMAGE` | `logvar/danmu_api:latest` | 弹幕聚合侧车镜像 |
 
 **鉴权与安全**
 
-| 变量              | 必填 | 说明                                                                           |
-| ----------------- | ---- | ------------------------------------------------------------------------------ |
-| `PASSWORD`      | 是   | 站点访问密码，单密码模式下登录即为管理员                                       |
-| `PROXY_SECRET`  | 否   | 会话与代理签名密钥，不设置时从 `PASSWORD` 派生；多实例与跨机迁移务必显式设置 |
-| `COOKIE_SECURE` | 否   | 覆盖会话 cookie 的 `Secure` 标记，默认按 `x-forwarded-proto` 推导          |
+| 变量 | 必填 | 说明 |
+| --- | --- | --- |
+| `PASSWORD` | 是 | 站点访问密码，单密码模式下登录即为管理员 |
+| `PROXY_SECRET` | 否 | 会话与代理签名密钥，不设置时从 `PASSWORD` 派生；多实例与跨机迁移务必显式设置 |
+| `COOKIE_SECURE` | 否 | 覆盖会话 cookie 的 `Secure` 标记，默认按 `x-forwarded-proto` 推导 |
 
 **上游抓取、代理与直播**
 
-| 变量                                  | 默认                            | 说明                                                                                          |
-| ------------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------- |
-| `REQUEST_TIMEOUT` / `MAX_RETRIES` | `8000` / `1`                | 上游请求超时（毫秒）与重试次数                                                                |
-| `SEARCH_MAX_PAGES`                  | `3`                           | 单源最多抓取页数（1–50），实际页数与源站 `pagecount` 取较小值                              |
-| `SEARCH_SOURCE_TIMEOUT_MS`          | `10000`                       | 单源搜索总死线（3000–60000 毫秒），同时作为健康熔断判定依据                                  |
-| `USER_AGENT`                        | Chrome UA                       | 代理请求 UA                                                                                   |
-| `FALLBACK_CORS_PROXY`               | 空                              | 豆瓣 / Bangumi 直连被拒时的降级 CORS 代理                                                     |
-| `60S_API_BASE`                      | `https://60s.crystelf.top`    | 热榜推荐源实例，失败自动回退官方公共实例                                                      |
-| `BANGUMI_API_BASE`                  | `https://api.bgm.tv/calendar` | Bangumi 放送表镜像或反代地址                                                                  |
-| `HTTPS_PROXY` / `HTTP_PROXY`      | 空                              | 出网代理。Node 不继承系统代理，必须显式配置；走代理时连接层 SSRF 校验不再生效，请只配可信代理 |
-| `NO_PROXY`                          | 空                              | 代理例外列表，建议加入视频 CDN 域名避免播放流量绕行                                           |
-| `LIVE_ALLOW_PRIVATE`                | `0`                           | 设为 `1` 时仅对直播流放行内网与保留地址                                                     |
-| `DANMAKU_INTERNAL_URL`              | `http://danmu-api:9321`       | api 容器内访问弹幕侧车的地址，后台自建兼容源留空时自动回落                                    |
-| `DEFAULT_DANMAKU_API_URL`           | 空                              | 外部自建 danmu_api 地址，优先级高于内置侧车                                                   |
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `REQUEST_TIMEOUT` / `MAX_RETRIES` | `8000` / `1` | 上游请求超时（毫秒）与重试次数 |
+| `SEARCH_MAX_PAGES` | `3` | 单源最多抓取页数（1–50），实际页数与源站 `pagecount` 取较小值 |
+| `SEARCH_SOURCE_TIMEOUT_MS` | `10000` | 单源搜索总死线（3000–60000 毫秒），同时作为健康熔断判定依据 |
+| `USER_AGENT` | Chrome UA | 代理请求 UA |
+| `FALLBACK_CORS_PROXY` | 空 | 豆瓣 / Bangumi 直连被拒时的降级 CORS 代理 |
+| `60S_API_BASE` | `https://60s.crystelf.top` | 热榜推荐源实例，失败自动回退官方公共实例 |
+| `BANGUMI_API_BASE` | `https://api.bgm.tv/calendar` | Bangumi 放送表镜像或反代地址 |
+| `HTTPS_PROXY` / `HTTP_PROXY` | 空 | 出网代理。Node 不继承系统代理，必须显式配置；走代理时连接层 SSRF 校验不再生效，请只配可信代理 |
+| `NO_PROXY` | 空 | 代理例外列表，建议加入视频 CDN 域名避免播放流量绕行 |
+| `LIVE_ALLOW_PRIVATE` | `0` | 设为 `1` 时仅对直播流放行内网与保留地址 |
+| `DANMAKU_INTERNAL_URL` | `http://danmu-api:9321` | api 容器内访问弹幕侧车的地址，后台自建兼容源留空时自动回落 |
+| `DEFAULT_DANMAKU_API_URL` | 空 | 外部自建 danmu_api 地址，优先级高于内置侧车 |
 
 **首次初始化默认值**
 
-| 变量                         | 说明                                                                                                                                         |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_SOURCES`          | 预置采集站 JSON 数组：`[{"name":"示例源","url":"https://example.com/api.php/provide/vod","detail":"https://example.com","isAdult":false}]` |
-| `DEFAULT_LIVE_SOURCES`     | 预置直播源 JSON 数组：`[{"name":"源名","url":"https://.../list.m3u","epg":"https://.../epg.xml.gz"}]`                                      |
-| `DEFAULT_SUBSCRIPTIONS`    | 预置订阅 JSON 数组，字符串或 `{url,name,refreshDays}` 对象；`refreshDays` 夹在 1–365。刻意不内置任何默认订阅                            |
-| `DEFAULT_RECOMMEND_SOURCE` | 首页推荐源：`douban` / `bangumi` / `hot-list`，默认 `hot-list`；仅对未主动选择过的用户生效                                           |
-| `DEFAULT_IMAGE_MODE`       | 封面加载模式：`direct`（原站直连优先）/ `proxy`（内置代理优先），默认 `direct`                                                         |
+| 变量 | 说明 |
+| --- | --- |
+| `DEFAULT_SOURCES` | 预置采集站 JSON 数组：`[{"name":"示例源","url":"https://example.com/api.php/provide/vod","detail":"https://example.com","isAdult":false}]` |
+| `DEFAULT_LIVE_SOURCES` | 预置直播源 JSON 数组：`[{"name":"源名","url":"https://.../list.m3u","epg":"https://.../epg.xml.gz"}]` |
+| `DEFAULT_SUBSCRIPTIONS` | 预置订阅 JSON 数组，字符串或 `{url,name,refreshDays}` 对象；`refreshDays` 夹在 1–365。刻意不内置任何默认订阅 |
+| `DEFAULT_RECOMMEND_SOURCE` | 首页推荐源：`douban` / `bangumi` / `hot-list`，默认 `hot-list`；仅对未主动选择过的用户生效 |
+| `DEFAULT_IMAGE_MODE` | 封面加载模式：`direct`（原站直连优先）/ `proxy`（内置代理优先），默认 `direct` |
 
 </details>
 
@@ -334,16 +377,16 @@ PASSWORD=your-password npm run start -w @libretv/web   # 前端 :3000
 }
 ```
 
-| 字段                   | 必填 | 说明                                                     |
-| ---------------------- | ---- | -------------------------------------------------------- |
-| `name` / `version` | 否   | 列表名称与格式版本，当前为 `2`                         |
-| `sources`            | 否   | 点播源数组，最多 100 个，超出截断                        |
-| `sources[].url`      | 是   | 采集接口地址，必须公网 http(s)，结尾 `/` 自动去除      |
-| `sources[].detail`   | 否   | 详情页根地址，接口拿不到播放地址时用于提取               |
-| `sources[].isAdult`  | 否   | 成人标记，默认 `false`；标记后显示徽章并被成人过滤拦截 |
-| `liveSources`        | 否   | 直播源数组，最多 50 个                                   |
-| `liveSources[].url`  | 是   | M3U 播放列表地址                                         |
-| `liveSources[].epg`  | 否   | XMLTV 节目单地址，支持 `xml` 与 `xml.gz`             |
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` / `version` | 否 | 列表名称与格式版本，当前为 `2` |
+| `sources` | 否 | 点播源数组，最多 100 个，超出截断 |
+| `sources[].url` | 是 | 采集接口地址，必须公网 http(s)，结尾 `/` 自动去除 |
+| `sources[].detail` | 否 | 详情页根地址，接口拿不到播放地址时用于提取 |
+| `sources[].isAdult` | 否 | 成人标记，默认 `false`；标记后显示徽章并被成人过滤拦截 |
+| `liveSources` | 否 | 直播源数组，最多 50 个 |
+| `liveSources[].url` | 是 | M3U 播放列表地址 |
+| `liveSources[].epg` | 否 | XMLTV 节目单地址，支持 `xml` 与 `xml.gz` |
 
 裸数组 `[{"name":"...","url":"..."}]` 视为点播源；只有 `sources` 或只有 `liveSources` 的订阅照常可用，两者都缺时提示格式不正确。
 
@@ -425,18 +468,24 @@ Node 不继承系统代理，需显式设置 `HTTPS_PROXY` 并把视频 CDN 加�
 
 ## 文档索引
 
-| 文档                                                                                                | 内容                           |
-| --------------------------------------------------------------------------------------------------- | ------------------------------ |
-| [DESIGN.md](./DESIGN.md)                                                                             | v5 视觉与交互规范              |
-| [AGENTS.md](./AGENTS.md)                                                                             | 工程架构、安全不变量与协作规范 |
-| [docs/DEPLOY.md](./docs/DEPLOY.md)                                                                   | 服务器部署指南                 |
-| [docs/function/README.md](./docs/function/README.md)                                                 | 全功能规格矩阵与设计稿索引     |
-| [docs/function/ROADMAP.md](./docs/function/ROADMAP.md)                                               | 分阶段施工路线图               |
-| [docs/function/v4.0-upgrade-plan-and-prompt.md](./docs/function/v4.0-upgrade-plan-and-prompt.md)     | 前后端分离重构总册             |
-| [docs/function/v4.1-audit-fix-plan-and-prompt.md](./docs/function/v4.1-audit-fix-plan-and-prompt.md) | 全仓审计与修复总册             |
-| [docs/houxu/libretv-audit-and-evolution-plan.md](./docs/houxu/libretv-audit-and-evolution-plan.md)   | 后续审计与演进计划             |
-| [docs/sources/README.md](./docs/sources/README.md)                                                   | 采集源实测交付物               |
+| 文档 | 内容 |
+| --- | --- |
+| [DESIGN.md](./DESIGN.md) | v5 视觉与交互规范 |
+| [AGENTS.md](./AGENTS.md) | 工程架构、安全不变量与协作规范 |
+| [docs/DEPLOY.md](./docs/DEPLOY.md) | 服务器部署指南 |
+| [docs/function/README.md](./docs/function/README.md) | 全功能规格矩阵与设计稿索引 |
+| [docs/function/ROADMAP.md](./docs/function/ROADMAP.md) | 分阶段施工路线图 |
+| [docs/function/v4.0-upgrade-plan-and-prompt.md](./docs/function/v4.0-upgrade-plan-and-prompt.md) | 前后端分离重构总册 |
+| [docs/function/v4.1-audit-fix-plan-and-prompt.md](./docs/function/v4.1-audit-fix-plan-and-prompt.md) | 全仓审计与修复总册 |
+| [docs/houxu/libretv-audit-and-evolution-plan.md](./docs/houxu/libretv-audit-and-evolution-plan.md) | 后续审计与演进计划 |
+| [docs/sources/README.md](./docs/sources/README.md) | 采集源实测交付物 |
 
 ---
 
 <div align="center">
+
+本项目从 [LibreTV](https://github.com/LibreSpark/LibreTV) 起步，经过持续重构与功能扩展，当前代码、架构与界面已与上游有显著差异。感谢上游及社区衍生项目的工作。
+
+以 [AGPL-3.0-or-later](./LICENSE) 许可发布。项目不存储、不制作任何视频内容，仅聚合与播放第三方公开接口的内容，合法性由对应数据源负责。请尊重版权。
+
+</div>
